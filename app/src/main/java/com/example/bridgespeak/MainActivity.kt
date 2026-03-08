@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
                     // ✅ Main navigation structure
                     NavHost(
                         navController = navController,
-                        startDestination = "login"
+                        startDestination = "main"
                     ) {
                         // Login Screen
                         composable("login") {

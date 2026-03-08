@@ -17,91 +17,93 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 
+private val NavyDark = Color(0xFF001A3D)
+private val CardWhite = Color(0xFFFFFFFF)
+private val PageBg = Color(0xFFF0F4FA)
+
 @Composable
-fun HomeScreen(navController: NavController, userName: String = "Candesse") {
-    Scaffold(
-        // bottomBar removed
-    ) { innerPadding ->
+fun HomeScreen(navController: NavController) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(PageBg)
+    ) {
+        // Top Header
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(NavyDark)
+                .padding(horizontal = 20.dp, vertical = 24.dp)
+        ) {
+            Column {
+                Text(
+                    text = "Welcome!",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Breaking barriers through communication",
+                    fontSize = 14.sp,
+                    color = Color.White.copy(alpha = 0.75f)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Grid of Options
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFFE8EBF1))
-                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Top Section
-            Box(
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF003366))
-                    .padding(16.dp)
+                    .weight(1f)
             ) {
-                Column {
-                    Text(
-                        text = "Welcome, $userName!",
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = "Breaking Barriers through communication",
-                        fontSize = 14.sp,
-                        color = Color.White
-                    )
-                }
+                HomeOptionCard(
+                    title = "Image Translation",
+                    description = "Upload or capture photos of hand signs",
+                    icon = R.drawable.ic_image,
+                    onClick = { navController.navigate("image_translation") },
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
+                HomeOptionCard(
+                    title = "Profile",
+                    description = "Edit your personal information",
+                    icon = R.drawable.ic_profile,
+                    onClick = { navController.navigate("profile") },
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // 2x2 Grid of Options
-            Column(
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .weight(1f, fill = true),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .weight(1f)
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    HomeOptionCard(
-                        title = "Image Translation",
-                        description = "Upload or capture photos of hand signs.",
-                        icon = R.drawable.ic_image,
-                        onClick = { navController.navigate("image_translation") },
-                        modifier = Modifier.weight(1f)
-                    )
-                    HomeOptionCard(
-                        title = "Profile",
-                        description = "Edit your personal information.",
-                        icon = R.drawable.ic_profile,
-                        onClick = { navController.navigate("profile") },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    HomeOptionCard(
-                        title = "History",
-                        description = "View saved translations.",
-                        icon = R.drawable.ic_history,
-                        onClick = { navController.navigate("history") },
-                        modifier = Modifier.weight(1f)
-                    )
-                    HomeOptionCard(
-                        title = "Help and About",
-                        description = "Learn how to use BridgeSpeak.",
-                        icon = R.drawable.ic_help,
-                        onClick = { navController.navigate("about") },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                HomeOptionCard(
+                    title = "History",
+                    description = "View your saved translations",
+                    icon = R.drawable.ic_history,
+                    onClick = { navController.navigate("history") },
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
+                HomeOptionCard(
+                    title = "Help & About",
+                    description = "Learn how to use BridgeSpeak",
+                    icon = R.drawable.ic_help,
+                    onClick = { navController.navigate("about") },
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                )
             }
-
-            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }
@@ -115,36 +117,51 @@ fun HomeOptionCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier
-            .height(200.dp)
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        modifier = modifier.clickable(onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = CardWhite),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceEvenly
+            verticalArrangement = Arrangement.Center
         ) {
-            Image(
-                painter = painterResource(id = icon),
-                contentDescription = title,
-                modifier = Modifier.size(50.dp)
-            )
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .background(
+                        color = NavyDark.copy(alpha = 0.07f),
+                        shape = RoundedCornerShape(16.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = icon),
+                    contentDescription = title,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
             Text(
                 text = title,
                 fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
+                fontSize = 15.sp,
+                color = NavyDark,
+                textAlign = TextAlign.Center
             )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
             Text(
                 text = description,
                 fontSize = 12.sp,
-                color = Color.Gray,
-                lineHeight = 14.sp,
-                modifier = Modifier.padding(horizontal = 4.dp),
+                color = Color(0xFF6B7A8D),
+                lineHeight = 16.sp,
                 textAlign = TextAlign.Center
             )
         }

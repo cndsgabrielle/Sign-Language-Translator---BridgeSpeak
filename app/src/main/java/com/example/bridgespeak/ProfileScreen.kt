@@ -1,214 +1,263 @@
 package com.example.bridgespeak
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Logout
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import androidx.compose.foundation.BorderStroke
+
+private val NavyDark = Color(0xFF001A3D)
+private val NavyMid = Color(0xFF003366)
+private val PageBg = Color(0xFFF0F4FA)
+private val CardBg = Color(0xFFFFFFFF)
+private val BodyText = Color(0xFF2D3748)
+private val SubText = Color(0xFF4A5568)
+private val DividerCol = Color(0xFFE0E8F0)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(navController: NavController) {
-    var darkModeEnabled by remember { mutableStateOf(false) }
-
-    // 🎨 Dynamic colors based on dark mode
-    val backgroundColor = if (darkModeEnabled) Color(0xFF121212) else Color(0xFFEFF3F9)
-    val cardColor = if (darkModeEnabled) Color(0xFF1E1E1E) else Color.White
-    val textColor = if (darkModeEnabled) Color.White else Color.Black
-    val secondaryText = if (darkModeEnabled) Color.LightGray else Color.Gray
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Profile", color = Color.White, fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_back),
-                            contentDescription = "Back",
-                            tint = Color.White
-                        )
-                    }
+                title = {
+                    Text(
+                        "Profile",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFF003366))
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = NavyDark)
             )
-        }
+        },
+        containerColor = PageBg
     ) { paddingValues ->
         Column(
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
-                .background(backgroundColor),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
 
             // Profile Card
             Card(
-                modifier = Modifier.fillMaxWidth(0.9f),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = cardColor)
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = CardBg),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
                 Column(
-                    modifier = Modifier.padding(20.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    // Avatar
                     Box(
                         modifier = Modifier
-                            .size(70.dp)
-                            .background(Color(0xFF003366), CircleShape),
+                            .size(80.dp)
+                            .background(NavyDark, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("CG", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                        Text(
+                            "CG",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 28.sp
+                        )
                     }
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text("Candesse Gabrielle", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = textColor)
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        "Candesse Gabrielle",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        color = NavyDark
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         "candiesbartolome05@gmail.com",
                         fontSize = 14.sp,
-                        color = secondaryText,
+                        color = SubText,
                         textAlign = TextAlign.Center
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedButton(
-                        onClick = { /* TODO: Edit profile */ },
-                        border = BorderStroke(1.dp, Color(0xFF003366)),
-                        shape = RoundedCornerShape(30.dp)
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Button(
+                        onClick = { },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = NavyMid,
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp)
                     ) {
-                        Text("Edit Profile", color = Color(0xFF003366))
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Account Settings
-            SettingsSection(
-                title = "Account Settings",
-                items = listOf(
-                    SettingItem("Change Email", R.drawable.ic_email),
-                    SettingItem("Change Password", R.drawable.ic_lock)
-                ),
-                textColor = textColor
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // App Settings Section
-            Card(
-                modifier = Modifier.fillMaxWidth(0.9f),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = cardColor)
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text("App Settings", fontWeight = FontWeight.Bold, color = textColor)
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // 🌙 Dark Mode Toggle
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_darkmode),
-                                contentDescription = null,
-                                tint = textColor,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Dark Mode", color = textColor)
-                        }
-                        Switch(
-                            checked = darkModeEnabled,
-                            onCheckedChange = { darkModeEnabled = it },
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = Color(0xFF003366),
-                                uncheckedThumbColor = Color.Gray
-                            )
-                        )
-                    }
-
-                    Divider(modifier = Modifier.padding(vertical = 10.dp), color = Color.Gray.copy(alpha = 0.3f))
-
-                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_language),
+                            imageVector = Icons.Default.Person,
                             contentDescription = null,
-                            tint = textColor
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Column {
-                            Text("Language", color = textColor)
-                            Text("English", color = secondaryText, fontSize = 14.sp)
+                        Text(
+                            "Edit Profile",
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            }
+
+            // Account Settings
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = CardBg),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Text(
+                        "Account Settings",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = NavyDark
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ProfileSettingRow(
+                        icon = Icons.Default.Email,
+                        label = "Change Email"
+                    )
+
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        color = DividerCol
+                    )
+
+                    ProfileSettingRow(
+                        icon = Icons.Default.Lock,
+                        label = "Change Password"
+                    )
+                }
+            }
+
+            // App Settings
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = CardBg),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Text(
+                        "App Settings",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = NavyDark
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Language,
+                            contentDescription = null,
+                            tint = NavyMid,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                "Language",
+                                color = BodyText,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 15.sp
+                            )
+                            Text(
+                                "English",
+                                color = SubText,
+                                fontSize = 13.sp
+                            )
                         }
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
-
             // Logout Button
-            OutlinedButton(
+            Button(
                 onClick = { navController.navigate("login") },
-                border = BorderStroke(1.dp, Color.Red),
-                shape = RoundedCornerShape(30.dp),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.Red),
-                modifier = Modifier.fillMaxWidth(0.9f)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFFEBEE),
+                    contentColor = Color(0xFFD32F2F)
+                ),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_logout),
-                    contentDescription = "Logout",
-                    tint = Color.Red
+                    imageVector = Icons.Default.Logout,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Log out", color = Color.Red)
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    "Log Out",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp
+                )
             }
         }
     }
 }
 
 @Composable
-fun SettingsSection(title: String, items: List<SettingItem>, textColor: Color) {
-    Card(
-        modifier = Modifier.fillMaxWidth(0.9f),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+fun ProfileSettingRow(icon: ImageVector, label: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(title, fontWeight = FontWeight.Bold, color = textColor)
-            Spacer(modifier = Modifier.height(10.dp))
-            items.forEach { item ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        painter = painterResource(id = item.icon),
-                        contentDescription = item.title,
-                        tint = textColor
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(item.title, color = textColor)
-                }
-            }
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = NavyMid,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            label,
+            color = BodyText,
+            fontWeight = FontWeight.Medium,
+            fontSize = 15.sp
+        )
     }
 }
-
-data class SettingItem(val title: String, val icon: Int)

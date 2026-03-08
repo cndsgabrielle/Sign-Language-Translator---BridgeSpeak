@@ -1,8 +1,6 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-
-    id("com.google.gms.google-services")
 }
 
 android {
@@ -15,7 +13,6 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -43,7 +40,6 @@ android {
 
     buildFeatures {
         compose = true
-        mlModelBinding = true
     }
 
     composeOptions {
@@ -56,9 +52,8 @@ android {
         }
     }
 
-    // ✅ Keep .tflite models uncompressed (important!)
-    androidResources {
-        noCompress += "tflite"
+    aaptOptions {
+        noCompress("tflite")
     }
 }
 
@@ -77,16 +72,15 @@ dependencies {
     // Navigation (Compose)
     implementation("androidx.navigation:navigation-compose:2.8.3")
 
-    // CameraX dependencies
-    implementation("androidx.camera:camera-core:1.3.3")
-    implementation("androidx.camera:camera-camera2:1.3.3")
-    implementation("androidx.camera:camera-lifecycle:1.3.3")
-    implementation("androidx.camera:camera-view:1.3.3")
+    // CameraX — single version, no duplicates
+    val camerax_version = "1.3.3"
+    implementation("androidx.camera:camera-core:$camerax_version")
+    implementation("androidx.camera:camera-camera2:$camerax_version")
+    implementation("androidx.camera:camera-lifecycle:$camerax_version")
+    implementation("androidx.camera:camera-view:$camerax_version")
 
-    // TensorFlow Lite (choose only ONE version set)
-    implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
-    implementation("org.tensorflow:tensorflow-lite-task-vision:0.4.4")
+    // MediaPipe
+    implementation("com.google.mediapipe:tasks-vision:0.10.9")
 
     // Image loading
     implementation("io.coil-kt:coil-compose:2.6.0")
@@ -105,8 +99,7 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
-    implementation(platform("com.google.firebase:firebase-bom:34.5.0"))
-    implementation("com.google.firebase:firebase-analytics")
-
-
+    // TFLite
+    implementation("org.tensorflow:tensorflow-lite:2.15.0")
+    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
 }
