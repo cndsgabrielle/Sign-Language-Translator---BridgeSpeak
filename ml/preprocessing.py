@@ -163,6 +163,13 @@ def extract_holistic_keypoints_from_frame(frame_bgr: np.ndarray) -> np.ndarray:
     Each group is flattened (x, y, z) per landmark.
     Missing groups are filled with zeros.
     """
+    # Downscale frame if larger than 480px to speed up inference and prevent OOM
+    h, w = frame_bgr.shape[:2]
+    max_dim = 480
+    if max(h, w) > max_dim:
+        scale = max_dim / float(max(h, w))
+        frame_bgr = cv2.resize(frame_bgr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
     holistic = _get_holistic_model()
     frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
     results = holistic.process(frame_rgb)
@@ -280,14 +287,28 @@ def extract_video_keypoints(
     if not cap.isOpened():
         raise FileNotFoundError(f"Cannot open video: {video_path}")
 
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    target_indices = None
+    if total_frames > target_frames:
+        target_indices = set(np.linspace(0, total_frames - 1, target_frames, dtype=int))
+
     frames_keypoints = []
+    frame_idx = 0
     while True:
         ret, frame = cap.read()
         if not ret:
             break
-        kp = extract_holistic_keypoints_from_frame(frame)
-        kp = normalize_holistic_keypoints(kp)
-        frames_keypoints.append(kp)
+
+        # Only process frames that match the targeted indices
+        if target_indices is None or frame_idx in target_indices:
+            kp = extract_holistic_keypoints_from_frame(frame)
+            kp = normalize_holistic_keypoints(kp)
+            frames_keypoints.append(kp)
+
+        frame_idx += 1
+        if target_indices is not None and len(frames_keypoints) >= target_frames:
+            break
+
     cap.release()
 
     if len(frames_keypoints) == 0:
