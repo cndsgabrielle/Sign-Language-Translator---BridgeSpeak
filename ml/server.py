@@ -52,11 +52,14 @@ sign_labels = {}
 if os.path.exists(SIGN_MODEL_PATH) and os.path.exists(SIGN_LABELS_PATH):
     try:
         os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+        os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
         import tensorflow as tf
-        sign_model = tf.keras.models.load_model(SIGN_MODEL_PATH)
+        tf.config.threading.set_intra_op_parallelism_threads(1)
+        tf.config.threading.set_inter_op_parallelism_threads(1)
+        sign_model = tf.keras.models.load_model(SIGN_MODEL_PATH, compile=False)
         with open(SIGN_LABELS_PATH, "r", encoding="utf-8") as f:
             sign_labels = json.load(f)
-        print(f"[OK] Loaded sign video model with {len(sign_labels)} classes.")
+        print(f"[OK] Loaded sign video model with {len(sign_labels)} classes (lightweight mode).")
     except Exception as e:
         print(f"[ERROR] Failed to load sign video model: {e}")
 else:
@@ -166,7 +169,18 @@ def predict_video():
         keypoints = preprocess_single_video(tmp_path, target_frames=40)
         keypoints_batch = np.expand_dims(keypoints, axis=0)
 
-        probs = sign_model.predict(keypoints_batch, verbose=0)[0]
+        # Direct forward pass without heavy .predict() pipeline
+        preds = sign_model(keypoints_batch, training=False)
+        probs = np.array(preds)[0]
+        del keypoints_batch
+
+        if np.isnan(probs).any():
+            probs = np.nan_to_num(probs, nan=0.0)
+            probs_sum = probs.sum()
+            if probs_sum > 0:
+                probs = probs / probs_sum
+            else:
+                probs = np.ones_like(probs) / len(probs)
         pred_class = int(np.argmax(probs))
         confidence = float(probs[pred_class])
 
@@ -209,6 +223,8 @@ def predict_video():
                 os.remove(tmp_path)
             except Exception:
                 pass
+        import gc
+        gc.collect()
 
 
 if __name__ == "__main__":

@@ -49,7 +49,9 @@ export async function predict(mode: TranslateMode, file: File): Promise<Predicti
   try {
     response = await fetch(`${API_URL}${ENDPOINTS[mode]}`, { method: "POST", body });
   } catch {
-    throw new Error("Could not reach the BridgeSpeak server. Make sure the Flask API is running.");
+    throw new Error(
+      "Could not reach the BridgeSpeak server. If the server was sleeping, please wait a few seconds and try again (free cloud instances take ~50s to wake up on the first request)."
+    );
   }
 
   if (!response.ok) {
