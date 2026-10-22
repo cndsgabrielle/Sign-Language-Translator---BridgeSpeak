@@ -7,8 +7,8 @@ flask-cors>=4.0.0
 gunicorn>=21.2.0
 
 # --- Computer Vision & MediaPipe ---
-mediapipe>=0.10.14,<0.10.25
-opencv-python-headless>=4.8.0,<4.11.0
+mediapipe>=0.10.0
+opencv-python-headless>=4.8.0
 
 # --- Classical ML (letter model) ---
 scikit-learn>=1.3.0
