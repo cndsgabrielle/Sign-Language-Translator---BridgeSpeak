@@ -1,0 +1,422 @@
+{
+  "0": {
+    "name": "GOOD MORNING",
+    "category": "GREETING"
+  },
+  "1": {
+    "name": "GOOD AFTERNOON",
+    "category": "GREETING"
+  },
+  "2": {
+    "name": "GOOD EVENING",
+    "category": "GREETING"
+  },
+  "3": {
+    "name": "HELLO",
+    "category": "GREETING"
+  },
+  "4": {
+    "name": "HOW ARE YOU",
+    "category": "GREETING"
+  },
+  "5": {
+    "name": "IM FINE",
+    "category": "GREETING"
+  },
+  "6": {
+    "name": "NICE TO MEET YOU",
+    "category": "GREETING"
+  },
+  "7": {
+    "name": "THANK YOU",
+    "category": "GREETING"
+  },
+  "8": {
+    "name": "YOURE WELCOME",
+    "category": "GREETING"
+  },
+  "9": {
+    "name": "SEE YOU TOMORROW",
+    "category": "GREETING"
+  },
+  "10": {
+    "name": "UNDERSTAND",
+    "category": "SURVIVAL"
+  },
+  "11": {
+    "name": "DON’T UNDERSTAND",
+    "category": "SURVIVAL"
+  },
+  "12": {
+    "name": "KNOW",
+    "category": "SURVIVAL"
+  },
+  "13": {
+    "name": "DON’T KNOW",
+    "category": "SURVIVAL"
+  },
+  "14": {
+    "name": "NO",
+    "category": "SURVIVAL"
+  },
+  "15": {
+    "name": "YES",
+    "category": "SURVIVAL"
+  },
+  "16": {
+    "name": "WRONG",
+    "category": "SURVIVAL"
+  },
+  "17": {
+    "name": "CORRECT",
+    "category": "SURVIVAL"
+  },
+  "18": {
+    "name": "SLOW",
+    "category": "SURVIVAL"
+  },
+  "19": {
+    "name": "FAST",
+    "category": "SURVIVAL"
+  },
+  "20": {
+    "name": "ONE",
+    "category": "NUMBER"
+  },
+  "21": {
+    "name": "TWO",
+    "category": "NUMBER"
+  },
+  "22": {
+    "name": "THREE",
+    "category": "NUMBER"
+  },
+  "23": {
+    "name": "FOUR",
+    "category": "NUMBER"
+  },
+  "24": {
+    "name": "FIVE",
+    "category": "NUMBER"
+  },
+  "25": {
+    "name": "SIX",
+    "category": "NUMBER"
+  },
+  "26": {
+    "name": "SEVEN",
+    "category": "NUMBER"
+  },
+  "27": {
+    "name": "EIGHT",
+    "category": "NUMBER"
+  },
+  "28": {
+    "name": "NINE",
+    "category": "NUMBER"
+  },
+  "29": {
+    "name": "TEN",
+    "category": "NUMBER"
+  },
+  "30": {
+    "name": "JANUARY",
+    "category": "CALENDAR"
+  },
+  "31": {
+    "name": "FEBRUARY",
+    "category": "CALENDAR"
+  },
+  "32": {
+    "name": "MARCH",
+    "category": "CALENDAR"
+  },
+  "33": {
+    "name": "APRIL",
+    "category": "CALENDAR"
+  },
+  "34": {
+    "name": "MAY",
+    "category": "CALENDAR"
+  },
+  "35": {
+    "name": "JUNE",
+    "category": "CALENDAR"
+  },
+  "36": {
+    "name": "JULY",
+    "category": "CALENDAR"
+  },
+  "37": {
+    "name": "AUGUST",
+    "category": "CALENDAR"
+  },
+  "38": {
+    "name": "SEPTEMBER",
+    "category": "CALENDAR"
+  },
+  "39": {
+    "name": "OCTOBER",
+    "category": "CALENDAR"
+  },
+  "40": {
+    "name": "NOVEMBER",
+    "category": "CALENDAR"
+  },
+  "41": {
+    "name": "DECEMBER",
+    "category": "CALENDAR"
+  },
+  "42": {
+    "name": "MONDAY",
+    "category": "DAYS"
+  },
+  "43": {
+    "name": "TUESDAY",
+    "category": "DAYS"
+  },
+  "44": {
+    "name": "WEDNESDAY",
+    "category": "DAYS"
+  },
+  "45": {
+    "name": "THURSDAY",
+    "category": "DAYS"
+  },
+  "46": {
+    "name": "FRIDAY",
+    "category": "DAYS"
+  },
+  "47": {
+    "name": "SATURDAY",
+    "category": "DAYS"
+  },
+  "48": {
+    "name": "SUNDAY",
+    "category": "DAYS"
+  },
+  "49": {
+    "name": "TODAY",
+    "category": "DAYS"
+  },
+  "50": {
+    "name": "TOMORROW",
+    "category": "DAYS"
+  },
+  "51": {
+    "name": "YESTERDAY",
+    "category": "DAYS"
+  },
+  "52": {
+    "name": "FATHER",
+    "category": "FAMILY"
+  },
+  "53": {
+    "name": "MOTHER",
+    "category": "FAMILY"
+  },
+  "54": {
+    "name": "SON",
+    "category": "FAMILY"
+  },
+  "55": {
+    "name": "DAUGHTER",
+    "category": "FAMILY"
+  },
+  "56": {
+    "name": "GRANDFATHER",
+    "category": "FAMILY"
+  },
+  "57": {
+    "name": "GRANDMOTHER",
+    "category": "FAMILY"
+  },
+  "58": {
+    "name": "UNCLE",
+    "category": "FAMILY"
+  },
+  "59": {
+    "name": "AUNTIE",
+    "category": "FAMILY"
+  },
+  "60": {
+    "name": "COUSIN",
+    "category": "FAMILY"
+  },
+  "61": {
+    "name": "PARENTS",
+    "category": "FAMILY"
+  },
+  "62": {
+    "name": "BOY",
+    "category": "RELATIONSHIPS"
+  },
+  "63": {
+    "name": "GIRL",
+    "category": "RELATIONSHIPS"
+  },
+  "64": {
+    "name": "MAN",
+    "category": "RELATIONSHIPS"
+  },
+  "65": {
+    "name": "WOMAN",
+    "category": "RELATIONSHIPS"
+  },
+  "66": {
+    "name": "DEAF",
+    "category": "RELATIONSHIPS"
+  },
+  "67": {
+    "name": "HARD OF HEARING",
+    "category": "RELATIONSHIPS"
+  },
+  "68": {
+    "name": "WEELCHAIR PERSON",
+    "category": "RELATIONSHIPS"
+  },
+  "69": {
+    "name": "BLIND",
+    "category": "RELATIONSHIPS"
+  },
+  "70": {
+    "name": "DEAF BLIND",
+    "category": "RELATIONSHIPS"
+  },
+  "71": {
+    "name": "MARRIED",
+    "category": "RELATIONSHIPS"
+  },
+  "72": {
+    "name": "BLUE",
+    "category": "COLOR"
+  },
+  "73": {
+    "name": "GREEN",
+    "category": "COLOR"
+  },
+  "74": {
+    "name": "RED",
+    "category": "COLOR"
+  },
+  "75": {
+    "name": "BROWN",
+    "category": "COLOR"
+  },
+  "76": {
+    "name": "BLACK",
+    "category": "COLOR"
+  },
+  "77": {
+    "name": "WHITE",
+    "category": "COLOR"
+  },
+  "78": {
+    "name": "YELLOW",
+    "category": "COLOR"
+  },
+  "79": {
+    "name": "ORANGE",
+    "category": "COLOR"
+  },
+  "80": {
+    "name": "GRAY",
+    "category": "COLOR"
+  },
+  "81": {
+    "name": "PINK",
+    "category": "COLOR"
+  },
+  "82": {
+    "name": "VIOLET",
+    "category": "COLOR"
+  },
+  "83": {
+    "name": "LIGHT",
+    "category": "COLOR"
+  },
+  "84": {
+    "name": "DARK",
+    "category": "COLOR"
+  },
+  "85": {
+    "name": "BREAD",
+    "category": "FOOD"
+  },
+  "86": {
+    "name": "EGG",
+    "category": "FOOD"
+  },
+  "87": {
+    "name": "FISH",
+    "category": "FOOD"
+  },
+  "88": {
+    "name": "MEAT",
+    "category": "FOOD"
+  },
+  "89": {
+    "name": "CHICKEN",
+    "category": "FOOD"
+  },
+  "90": {
+    "name": "SPAGHETTI",
+    "category": "FOOD"
+  },
+  "91": {
+    "name": "RICE",
+    "category": "FOOD"
+  },
+  "92": {
+    "name": "LONGANISA",
+    "category": "FOOD"
+  },
+  "93": {
+    "name": "SHRIMP",
+    "category": "FOOD"
+  },
+  "94": {
+    "name": "CRAB",
+    "category": "FOOD"
+  },
+  "95": {
+    "name": "HOT",
+    "category": "DRINK"
+  },
+  "96": {
+    "name": "COLD",
+    "category": "DRINK"
+  },
+  "97": {
+    "name": "JUICE",
+    "category": "DRINK"
+  },
+  "98": {
+    "name": "MILK",
+    "category": "DRINK"
+  },
+  "99": {
+    "name": "COFFEE",
+    "category": "DRINK"
+  },
+  "100": {
+    "name": "TEA",
+    "category": "DRINK"
+  },
+  "101": {
+    "name": "BEER",
+    "category": "DRINK"
+  },
+  "102": {
+    "name": "WINE",
+    "category": "DRINK"
+  },
+  "103": {
+    "name": "SUGAR",
+    "category": "DRINK"
+  },
+  "104": {
+    "name": "NO SUGAR",
+    "category": "DRINK"
+  }
+}

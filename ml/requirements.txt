@@ -1,0 +1,21 @@
+# BridgeSpeak ML – Backend Dependencies for Local & Cloud (Render)
+# Install with: pip install -r requirements.txt
+
+# --- Web Server ---
+flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.2.0
+
+# --- Computer Vision & MediaPipe ---
+mediapipe>=0.10.14,<0.10.25
+opencv-python-headless>=4.8.0,<4.11.0
+
+# --- Classical ML (letter model) ---
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# --- Deep Learning (sign video model) ---
+tensorflow>=2.15.0,<2.17.0
+
+# --- Data & Utilities ---
+numpy>=1.24.0,<2.0.0

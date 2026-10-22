@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0038a8;
+  --color-primary-dark: #002d8a;
+  --color-primary-light: #0050e6;
+  --color-primary-50: #eef3ff;
+  --color-gold: #fcd116;
+  --color-danger: #ce1126;
+  --color-surface: #fafafa;
+  --color-ink: #2b2b2b;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox, modern Chrome & Edge */
+    -ms-overflow-style: none; /* IE, Edge */
+  }
+
+  /* Completely remove scrollbar gutter & bar across Webkit browsers */
+  *::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.upload-zone {
+  border: 2px dashed var(--color-primary);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.upload-zone:hover,
+.upload-zone.drag-over {
+  background: var(--color-primary-50);
+  border-color: var(--color-primary-dark);
+}
