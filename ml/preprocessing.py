@@ -36,6 +36,15 @@ import cv2
 import numpy as np
 import mediapipe as mp
 
+# Defensive check for mp.solutions across various MediaPipe package builds
+try:
+    if not hasattr(mp, "solutions"):
+        import mediapipe.python.solutions as mp_solutions
+        mp.solutions = mp_solutions
+except Exception:
+    pass
+
+
 # ═══════════════════════════════════════════════════════════════════
 # MediaPipe model singletons – created once, reused across calls
 # ═══════════════════════════════════════════════════════════════════
