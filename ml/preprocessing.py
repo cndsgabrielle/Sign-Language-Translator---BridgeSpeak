@@ -153,29 +153,9 @@ FEATURES_PER_FRAME = (_N_POSE + _N_FACE_SUBSET + _N_HAND + _N_HAND) * 3  # 255
 FEATURES_PER_FRAME_PADDED = 258  # nice round number
 
 
-def extract_holistic_keypoints_from_frame(frame_bgr: np.ndarray) -> np.ndarray:
-    """
-    Run MediaPipe Holistic on a single BGR frame.
-
-    Returns
-    -------
-    np.ndarray of shape (258,)  –  concatenated [pose, face_subset, left_hand, right_hand]
-    Each group is flattened (x, y, z) per landmark.
-    Missing groups are filled with zeros.
-    """
-    # Downscale frame if larger than 480px to speed up inference and prevent OOM
-    h, w = frame_bgr.shape[:2]
-    max_dim = 480
-    if max(h, w) > max_dim:
-        scale = max_dim / float(max(h, w))
-        frame_bgr = cv2.resize(frame_bgr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
-
-    holistic = _get_holistic_model()
-    frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-    results = holistic.process(frame_rgb)
-
+def _results_to_keypoints(results) -> np.ndarray:
+    """Convert MediaPipe Holistic results into a (258,) padded feature vector."""
     def _to_array(landmark_list, n_landmarks, subset_indices=None):
-        """Convert a MediaPipe landmark list to a flat numpy array."""
         if landmark_list is None:
             if subset_indices is not None:
                 return np.zeros(len(subset_indices) * 3, dtype=np.float32)
@@ -194,10 +174,29 @@ def extract_holistic_keypoints_from_frame(frame_bgr: np.ndarray) -> np.ndarray:
     rh   = _to_array(results.right_hand_landmarks, _N_HAND)
 
     combined = np.concatenate([pose, face, lh, rh])  # (255,)
-    # Pad to 258
     padded = np.zeros(FEATURES_PER_FRAME_PADDED, dtype=np.float32)
     padded[: len(combined)] = combined
     return padded
+
+
+def extract_holistic_keypoints_from_frame(frame_bgr: np.ndarray) -> np.ndarray:
+    """
+    Run MediaPipe Holistic on a single BGR frame.
+
+    Returns
+    -------
+    np.ndarray of shape (258,)
+    """
+    h, w = frame_bgr.shape[:2]
+    max_dim = 480
+    if max(h, w) > max_dim:
+        scale = max_dim / float(max(h, w))
+        frame_bgr = cv2.resize(frame_bgr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
+    holistic = _get_holistic_model()
+    frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+    results = holistic.process(frame_rgb)
+    return _results_to_keypoints(results)
 
 
 def normalize_holistic_keypoints(keypoints: np.ndarray) -> np.ndarray:
@@ -294,22 +293,39 @@ def extract_video_keypoints(
 
     frames_keypoints = []
     frame_idx = 0
-    while True:
-        ret, frame = cap.read()
-        if not ret:
-            break
 
-        # Only process frames that match the targeted indices
-        if target_indices is None or frame_idx in target_indices:
-            kp = extract_holistic_keypoints_from_frame(frame)
-            kp = normalize_holistic_keypoints(kp)
-            frames_keypoints.append(kp)
+    with mp.solutions.holistic.Holistic(
+        static_image_mode=False,
+        model_complexity=0,
+        min_detection_confidence=0.5,
+        min_tracking_confidence=0.5,
+    ) as holistic:
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                break
 
-        frame_idx += 1
-        if target_indices is not None and len(frames_keypoints) >= target_frames:
-            break
+            # Only process frames that match the targeted indices
+            if target_indices is None or frame_idx in target_indices:
+                h, w = frame.shape[:2]
+                max_dim = 480
+                if max(h, w) > max_dim:
+                    scale = max_dim / float(max(h, w))
+                    frame = cv2.resize(frame, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
+
+                frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                results = holistic.process(frame_rgb)
+                kp = _results_to_keypoints(results)
+                kp = normalize_holistic_keypoints(kp)
+                frames_keypoints.append(kp)
+
+            frame_idx += 1
+            if target_indices is not None and len(frames_keypoints) >= target_frames:
+                break
 
     cap.release()
+    import gc
+    gc.collect()
 
     if len(frames_keypoints) == 0:
         # Return zeros if video is empty / corrupt
